@@ -7,7 +7,7 @@ const router = express.Router();
 
 const createSchema = z.strictObject({
     name: z.string().trim().min(3).max(100),
-    email: z.email().toLowerCase(),
+    email: z.string().trim().toLowerCase().pipe(z.email()),
     password: z.string().min(8, "Password needs to be bigger than 8 characters").max(80)
 })
 

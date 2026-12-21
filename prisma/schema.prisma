@@ -34,5 +34,5 @@ model User {
     name         String
     email        String @unique
     passwordHash String
-    tasks        Task[]
+    reports      Report[]
 }
