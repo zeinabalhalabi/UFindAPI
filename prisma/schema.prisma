@@ -1,0 +1,38 @@
+generator client {
+    provider               = "prisma-client"
+    output                 = "../generated/prisma"
+    moduleFormat           = "esm"
+    generatedFileExtension = "ts"
+    importFileExtension    = "ts"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum ReportType {
+    Lost
+    Found
+}
+
+model Report {
+    id          Int     @id @default(autoincrement())
+    name        String
+    category    String
+    location    String
+    description String  @default("")
+    image       String?
+    createdAt   DateTime    @default(now())
+    updatedAt   DateTime    @updatedAt
+    userId      Int
+    user        User?   @relation(fields: [userId], references: [id])
+    @@index([userId])
+}
+
+model User {
+    id           Int    @id @default(autoincrement())
+    name         String
+    email        String @unique
+    passwordHash String
+    tasks        Task[]
+}
