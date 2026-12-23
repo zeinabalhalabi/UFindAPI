@@ -39,7 +39,7 @@ router.get("/:id", async (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
         return res.status(400).json({
-            error: "Invalid task ID."
+            error: "Invalid report ID."
         });
     }
 
@@ -65,28 +65,30 @@ router.post("/", validate(createSchema), async (req, res) => {
         }
     })
 
-    res.status(201).json(task);
+    res.status(201).json(report);
 });
 
 router.patch("/:id", validate(updateSchema), async (req, res) => {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
         return res.status(400).json({
-            error: "Invalid task ID."
+            error: "Invalid report ID."
         });
     }
     try {
         const report = await prisma.report.update({
-            where: { id: id, userId: req.user.id },
+            where: { 
+                id: id, 
+                userId: req.user.id },
             data: req.body
         });
 
-        res.json(task);
+        res.json(report);
     } catch (error) {
         //P2025: Prisma found no report with this ID
         if (error.code === "P2025") {
             return res.status(404).json({
-                error: "Report not found"
+                error: "Report not found or not owned by you."
             });
         }
         throw error;

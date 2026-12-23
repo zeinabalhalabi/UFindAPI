@@ -18,6 +18,7 @@ enum ReportType {
 model Report {
     id          Int     @id @default(autoincrement())
     name        String
+    type        ReportType
     category    String
     location    String
     description String  @default("")
